@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sachin Sharma — Automation engineer</title>
+  <meta name="description" content="Sachin Sharma builds test automation frameworks and developer tools in Java, Python and TypeScript.">
+  <meta property="og:title" content="Sachin Sharma — Automation engineer">
+  <meta property="og:description" content="Test automation frameworks and developer tools, on an infinite test run.">
+  <meta property="og:url" content="https://kamvintech.github.io/portfolio/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c8ff4d'/><path d='M8 17l5 5 11-12' fill='none' stroke='%230c0d10' stroke-width='4'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <header class="hud">
+    <a class="logo" href="#home" data-jump="home">SS<span>✓</span></a>
+    <nav aria-label="Sections">
+      <a href="#about" data-jump="about">About</a>
+      <a href="#skills" data-jump="skills">Skills</a>
+      <a href="#work" data-jump="work">Work</a>
+      <a href="#process" data-jump="process">Process</a>
+      <a href="#contact" data-jump="contact">Contact</a>
+    </nav>
+    <button id="openPalette" type="button" aria-label="Open command menu">⌘K</button>
+    <button id="theme" type="button" aria-label="Switch colour theme">◐</button>
+  </header>
+
+  <aside class="run" aria-hidden="true">
+    <span>run #<b id="runNo">001</b></span>
+    <i><em id="bar"></em></i>
+    <span id="stage">setup</span>
+  </aside>
+
+  <main id="loop">
+    <section class="hero" id="home" data-stage="setup">
+      <p class="eyebrow">Sachin Sharma · KamVin Tech · India</p>
+      <h1>
+        <span class="line">I break things</span>
+        <span class="line">so your users</span>
+        <span class="line"><em>never have to.</em></span>
+      </h1>
+      <p class="lede">Automation engineer building <span class="swap">test frameworks</span> in Java, Python and TypeScript.</p>
+      <p class="hint">scroll — it never ends <span>↓</span></p>
+    </section>
+
+    <section class="about" id="about" data-stage="about">
+      <p class="tag">01 / about</p>
+      <p class="statement">I like software that proves itself. I build automation frameworks that wait intelligently, retry honestly and report clearly, and lately tools that put classical NLP to work in front of AI models. If a check can run on its own, it should.</p>
+    </section>
+
+    <section class="skills" id="skills" data-stage="skills">
+      <p class="tag">02 / skills</p>
+      <h2>The <em>toolbox</em></h2>
+      <div class="marquee" aria-hidden="true"><div>Java ✦ Python ✦ TypeScript ✦ Selenium ✦ TestNG ✦ Cucumber ✦ Jenkins ✦&nbsp;</div></div>
+      <div class="bento">
+        <article class="card wide"><h3>Test automation</h3><p>Frameworks designed to survive real UIs.</p><ul><li>Selenium WebDriver</li><li>TestNG</li><li>Cucumber / BDD</li><li>Page Object Model</li><li>Data-driven testing</li></ul></article>
+        <article class="card"><h3>Languages</h3><ul><li>Java</li><li>Python</li><li>TypeScript</li><li>JavaScript</li></ul></article>
+        <article class="card"><h3>Delivery</h3><ul><li>Jenkins</li><li>Git &amp; GitHub</li><li>Maven</li><li>Extent Reports</li><li>Log4j2</li></ul></article>
+        <article class="card wide"><h3>AI &amp; tooling</h3><p>Deterministic where it counts, generative where it helps.</p><ul><li>Classical NLP (BM25, TF-IDF)</li><li>VS Code extensions</li><li>FastAPI</li><li>React</li></ul></article>
+      </div>
+      <div class="marquee reverse" aria-hidden="true"><div>Page Objects ✦ Parallel runs ✦ Retries ✦ Reports ✦ CI/CD ✦ NLP ✦&nbsp;</div></div>
+    </section>
+
+    <section class="work" id="work" data-stage="work">
+      <div class="work-head"><p class="tag">03 / work</p><h2>Things I've <em>built</em></h2></div>
+      <div class="track">
+        <a class="project" style="--hue:80" href="https://github.com/KamVinTech/NLP-Smarty" target="_blank" rel="noopener"><span>Python · TypeScript</span><h3>ContextGate</h3><p>A deterministic, zero-LLM gate in front of LLM calls: safe prose compression, input checks, response audit and a local savings ledger. Ships with a VS Code extension.</p><b>View code ↗</b></a>
+        <a class="project" style="--hue:265" href="https://github.com/KamVinTech/bdd-feature-generator" target="_blank" rel="noopener"><span>Python · FastAPI · React</span><h3>BDD Feature Generator</h3><p>Turns user stories and requirement documents into Gherkin feature files and step definitions in Python, Java or JavaScript.</p><b>View code ↗</b></a>
+        <a class="project" style="--hue:190" href="https://github.com/KamVinTech/Selenium-framework" target="_blank" rel="noopener"><span>Java · Selenium</span><h3>Adaptive Selenium Framework</h3><p>Multi-strategy element interaction with fallbacks, progressive waits and element state validation.</p><b>View code ↗</b></a>
+        <a class="project" style="--hue:25" href="https://github.com/KamVinTech/Sel_Framework_Amazon_Full" target="_blank" rel="noopener"><span>Java · TestNG</span><h3>Enterprise Test Framework</h3><p>Page Object Model, thread-safe cross-browser drivers, parallel runs, CSV and Excel data, rich HTML reports.</p><b>View code ↗</b></a>
+        <a class="project" style="--hue:330" href="https://github.com/KamVinTech/selenium-ci-demo" target="_blank" rel="noopener"><span>Java · Jenkins</span><h3>Selenium in CI</h3><p>A compact demo of a Selenium and TestNG suite wired into a Jenkins pipeline.</p><b>View code ↗</b></a>
+      </div>
+    </section>
+
+    <section class="process" id="process" data-stage="process">
+      <p class="tag">04 / process</p>
+      <h2>How a <em>check</em> ships</h2>
+      <ol>
+        <li style="--n:0"><b>Arrange</b><p>Understand the behaviour that matters and write it down in plain language.</p></li>
+        <li style="--n:1"><b>Act</b><p>Automate it with clean page objects, smart waits and data kept apart from logic.</p></li>
+        <li style="--n:2"><b>Assert</b><p>Run it in parallel, on every change, in CI.</p></li>
+        <li style="--n:3"><b>Report</b><p>Screenshots, logs and readable results, so a failure explains itself.</p></li>
+      </ol>
+    </section>
+
+    <section class="contact" id="contact" data-stage="contact">
+      <p class="tag">05 / contact</p>
+      <h2>All checks passed.<br><em>Say hello?</em></h2>
+      <div class="actions">
+        <a class="btn magnetic" href="https://github.com/KamVinTech" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn ghost magnetic" href="https://github.com/KamVinTech/portfolio" target="_blank" rel="noopener">Source of this site ↗</a>
+      </div>
+      <p class="hint">keep scrolling to start the next run <span>↓</span></p>
+    </section>
+  </main>
+
+  <dialog id="palette" aria-label="Command menu" data-lenis-prevent>
+    <form method="dialog">
+      <p>Command menu</p>
+      <button value="home">Go to start</button>
+      <button value="about">Go to about</button>
+      <button value="skills">Go to skills</button>
+      <button value="work">Go to work</button>
+      <button value="process">Go to process</button>
+      <button value="contact">Go to contact</button>
+      <button value="theme">Switch theme</button>
+      <button value="endless" id="endlessBtn">Turn infinite scroll off</button>
+      <button value="">Close</button>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" integrity="sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" integrity="sha384-z+kih++H4MusvnV4RVSUxpzFn/GVoeNl+dnM4RUkmy8lIBvvB4E1q9sINYhS9Bcj" crossorigin="anonymous"></script>
+  <script src="main.js"></script>
+</body>
+</html>
