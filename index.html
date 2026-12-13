@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
-  <link rel="stylesheet" href="work.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="work.css?v=6">
 </head>
 <body>
   <canvas id="field" aria-hidden="true"></canvas>
@@ -61,76 +61,49 @@
       </figure>
     </section>
 
-    <section class="stage beam" id="contextgate" data-stage="contextgate">
-      <header class="stage-head">
-        <p class="tag">01 / featured work · open source</p>
+    <section class="stage project" id="contextgate" data-stage="contextgate">
+      <div class="about-work">
+        <p class="tag">01 / selected work</p>
         <h2>Context<em>Gate</em></h2>
-        <p class="summary">Feed a prompt into the gate. Filler falls away, anything load-bearing passes untouched, and no model is ever asked to decide which is which.</p>
-      </header>
-      <div class="rig">
-        <div class="controls">
-          <div role="group" aria-label="Sample prompt"><button type="button" data-sample="0" aria-pressed="false">Bug fix</button><button type="button" data-sample="1" aria-pressed="false">API debugging</button><button type="button" data-sample="2" aria-pressed="false">Test writing</button></div>
-          <div role="group" aria-label="Profile"><button type="button" data-profile="strict" aria-pressed="false">strict</button><button type="button" data-profile="balanced" aria-pressed="true">balanced</button></div>
-          <button type="button" id="fire">Fire ▶</button>
-        </div>
-        <div class="tray"><h3>Your prompt <small>black tiles are protected</small></h3><p id="beamIn" class="words"></p></div>
-        <ol class="gatebar" aria-label="What the gate does"><li><b>Protect</b>code, URLs, negations</li><li><b>Compress</b>the remaining prose</li><li><b>Verify</b>or send the original</li><li><b>Record</b>counts only, locally</li></ol>
-        <div class="catch">
-          <div class="tray"><h3>Sent to the model</h3><p id="beamOut" class="words"></p></div>
-          <div class="tray bin"><h3>Caught by the gate</h3><p id="beamBin" class="words"></p></div>
-        </div>
-        <p class="readout" id="gateStat" aria-live="polite"></p>
-        <p class="fine">Output recorded from the real engine on these three samples. Well-written prompts barely shrink.</p>
+        <p class="summary">A quiet filter in front of LLM calls. Filler is removed, anything load-bearing is left alone, and no model decides which is which.</p>
+        <dl class="figures"><div><dt>0</dt><dd>model calls in the engine</dd></div><div><dt>≈1 ms</dt><dd>mean overhead, project benchmarks</dd></div><div><dt>3</dt><dd>ways in: proxy, agent hooks, VS Code</dd></div></dl>
+        <p class="command"><code id="pipCmd">pip install contextgate-core</code><button type="button" data-copy="pipCmd">Copy</button></p>
+        <p class="links"><a href="https://pypi.org/project/contextgate-core/" target="_blank" rel="noopener">PyPI <span id="pypiVersion">v0.8.0</span> ↗</a><a href="https://github.com/KamVinTech/NLP-Smarty" target="_blank" rel="noopener">Code ↗</a></p>
       </div>
-      <ul class="strip">
-        <li><b>0</b>model or network calls in the engine</li>
-        <li><b>≈1 ms</b>mean gate overhead, project benchmarks</li>
-        <li><b>3</b>ways in: API proxy, agent hooks + MCP, VS Code</li>
-      </ul>
-      <div class="ship">
-        <p><span>On PyPI · <span id="pypiVersion">v0.8.0</span> · Python 3.9+</span><code id="pipCmd">pip install contextgate-core</code></p>
-        <button type="button" data-copy="pipCmd">Copy</button>
-        <a href="https://pypi.org/project/contextgate-core/" target="_blank" rel="noopener">PyPI ↗</a>
-        <a href="https://github.com/KamVinTech/NLP-Smarty" target="_blank" rel="noopener">Code ↗</a>
+      <div class="rig">
+        <div class="choices" role="group" aria-label="Sample prompt"><button type="button" data-sample="0" aria-pressed="false">Bug fix</button><button type="button" data-sample="1" aria-pressed="false">API debugging</button><button type="button" data-sample="2" aria-pressed="false">Test writing</button></div>
+        <p class="sentence" id="gateText"></p>
+        <i class="pass" aria-hidden="true"></i>
+        <div class="under">
+          <p class="readout" id="gateStat" aria-live="polite"></p>
+          <div class="choices" role="group" aria-label="Profile"><button type="button" data-profile="strict" aria-pressed="false">strict</button><button type="button" data-profile="balanced" aria-pressed="true">balanced</button></div>
+        </div>
+        <div class="choices"><button type="button" id="fire">Replay</button><button type="button" id="ghost" aria-pressed="false">Show removed</button></div>
+        <ol class="steps" aria-label="What the gate does"><li>Protect</li><li>Compress</li><li>Verify</li><li>Record</li></ol>
+        <p class="fine">Recorded from the real engine. Underlined words are protected. Well-written prompts barely shrink.</p>
       </div>
     </section>
 
-    <section class="stage blue" id="nexus" data-stage="nexusai">
-      <header class="stage-head">
-        <p class="tag">02 / featured work · Playwright + TypeScript</p>
+    <section class="stage project flip" id="nexus" data-stage="nexusai">
+      <div class="about-work">
+        <p class="tag">02 / selected work</p>
         <h2>Nexus<em>AI</em></h2>
-        <p class="summary">Break the page and watch the framework hunt for the element it lost. It scores every candidate and only rewrites your page object when it is confident enough.</p>
-      </header>
-      <div class="rig">
-        <div class="controls">
-          <div role="group" aria-label="UI change"><button type="button" data-break="testid" aria-pressed="false">Rename the id</button><button type="button" data-break="text" aria-pressed="false">Drop the test id</button><button type="button" data-break="css" aria-pressed="false">Redesign the button</button></div>
-        </div>
-        <div class="xray">
-          <div class="page" aria-label="App under test">
-            <p>app under test</p>
-            <span class="field">email</span><span class="field">password</span>
-            <span class="btns"><span id="cancelBtn">Cancel</span><span id="mockBtn">Sign in</span></span>
-            <i class="reticle" aria-hidden="true"></i>
-          </div>
-          <div class="dom">
-            <p>what changed in the DOM</p>
-            <pre><del id="domOld"></del>
-<ins id="domNew"></ins></pre>
-            <ol id="ladder" aria-label="Strategies in the order tried, with confidence"><li style="--v:0.95"><span class="bar"><i></i></span><b>0.95</b>Test ID</li><li style="--v:0.9"><span class="bar"><i></i></span><b>0.90</b>Role</li><li style="--v:0.85"><span class="bar"><i></i></span><b>0.85</b>Visible text</li><li style="--v:0.7"><span class="bar"><i></i></span><b>0.70</b>Partial CSS id</li><li class="line" aria-hidden="true">0.80 rewrite line</li></ol>
-          </div>
-        </div>
-        <p class="readout" id="healLog" aria-live="polite">Waiting for a change.</p>
-        <p class="fine">A simulation of the ranking logic in LocatorHealer.ts. The framework also tries DOM analysis, model-generated and XPath strategies.</p>
+        <p class="summary">Playwright tests that heal. When a locator breaks, candidates are scored, and the page object is rewritten only when confidence is high enough.</p>
+        <dl class="figures"><div><dt>9</dt><dd>MCP tools for LLM agents</dd></div><div><dt>4</dt><dd>model providers, including local</dd></div><div><dt>0.8</dt><dd>default confidence to rewrite</dd></div></dl>
+        <p class="command"><code id="nxCmd">git clone https://github.com/KamVinTech/NexusAI-Test-Framework</code><button type="button" data-copy="nxCmd">Copy</button></p>
+        <p class="links"><a href="https://github.com/KamVinTech/NexusAI-Test-Framework" target="_blank" rel="noopener">Code ↗</a></p>
       </div>
-      <ul class="strip">
-        <li><b>9</b>MCP tools an LLM agent can call</li>
-        <li><b>4</b>model providers: OpenAI, Claude, Gemini, Ollama</li>
-        <li><b>0.8</b>default confidence to rewrite a page object</li>
-      </ul>
-      <div class="ship">
-        <p><span>Also: API, network, performance, accessibility and visual checks</span><code id="nxCmd">git clone https://github.com/KamVinTech/NexusAI-Test-Framework</code></p>
-        <button type="button" data-copy="nxCmd">Copy</button>
-        <a href="https://github.com/KamVinTech/NexusAI-Test-Framework" target="_blank" rel="noopener">Code ↗</a>
+      <div class="rig">
+        <div class="choices" role="group" aria-label="UI change"><button type="button" data-break="testid" aria-pressed="false">Rename the id</button><button type="button" data-break="text" aria-pressed="false">Drop the test id</button><button type="button" data-break="css" aria-pressed="false">Redesign the button</button></div>
+        <div class="page" aria-label="App under test">
+          <span class="btns"><span id="cancelBtn">Cancel</span><span id="mockBtn">Sign in</span></span>
+          <i class="reticle" aria-hidden="true"></i>
+        </div>
+        <pre class="dom"><del id="domOld"></del>
+<ins id="domNew"></ins></pre>
+        <ol id="ladder" aria-label="Strategies in the order tried, with confidence"><li style="--v:0.95"><span>Test ID</span><i></i><b>0.95</b></li><li style="--v:0.9"><span>Role</span><i></i><b>0.90</b></li><li style="--v:0.85"><span>Visible text</span><i></i><b>0.85</b></li><li style="--v:0.7"><span>Partial CSS id</span><i></i><b>0.70</b></li></ol>
+        <p class="readout" id="healLog" aria-live="polite">Waiting for a change.</p>
+        <p class="fine">A simulation of the ranking in LocatorHealer.ts. The dashed mark is the 0.80 rewrite threshold.</p>
       </div>
     </section>
 
@@ -227,8 +200,8 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" integrity="sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" integrity="sha384-z+kih++H4MusvnV4RVSUxpzFn/GVoeNl+dnM4RUkmy8lIBvvB4E1q9sINYhS9Bcj" crossorigin="anonymous"></script>
-  <script src="showcase.js?v=4"></script>
-  <script src="main.js?v=4"></script>
-  <script src="physics.js?v=4"></script>
+  <script src="showcase.js?v=6"></script>
+  <script src="main.js?v=6"></script>
+  <script src="physics.js?v=6"></script>
 </body>
 </html>

@@ -177,7 +177,7 @@
     gsap.from(split.words, { opacity: .12, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top 80%', end: 'bottom 45%', scrub: true } });
     $$('h2').forEach(el => gsap.from(el, { y: 70, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: replay(el) }));
     gsap.from('.tile', { y: 50, opacity: 0, duration: .5, stagger: .03, clearProps: 'transform,opacity', scrollTrigger: replay('.tiles') });
-    $$('.strip').forEach(el => gsap.from(el.children, { y: 60, opacity: 0, stagger: .12, scrollTrigger: replay(el) }));
+    $$('.project .rig').forEach(el => gsap.from(el, { y: 32, opacity: 0, duration: .9, ease: 'power2.out', scrollTrigger: replay(el) }));
     ScrollTrigger.sort();
     ScrollTrigger.refresh();
   });

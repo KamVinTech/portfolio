@@ -58,45 +58,41 @@
     return ops;
   }
 
-  /* every token starts in the prompt, then flies to "sent" or gets caught */
-  const ease = 'cubic-bezier(.55,-.1,.3,1.15)';
-  function renderGate(fly) {
+  /* one sentence: the prompt as typed, which then settles into what gets sent */
+  let settle = [];
+  function renderGate(play) {
     const r = RECORDED[sample], out = r[profile];
-    const inBox = $('#beamIn'), outBox = $('#beamOut'), bin = $('#beamBin');
-    [inBox, outBox, bin].forEach(b => { b.textContent = ''; });
+    const box = $('#gateText'), line = $('.pass');
+    settle.forEach(clearTimeout); settle = [];
+    box.textContent = '';
     const spans = r.keep.map(k => [r.text.indexOf(k), r.text.indexOf(k) + k.length]).filter(x => x[0] >= 0);
-    const flights = [];
+    const changes = [];
     let at = 0;
     diff(r.text, out).forEach(([kind, t]) => {
       const from = at;
       if (kind !== 'add') at += t.length;
-      if (!t.trim()) return;
-      const safe = kind !== 'add' && spans.some(([a, b]) => from < b && from + t.length > a);
-      const chip = () => make('span', safe ? 'w safe' : 'w', t);
-      let source = null;
-      if (kind !== 'add') { source = chip(); inBox.append(source, ' '); }
-      const target = chip();
-      if (kind === 'add') target.classList.add('new');
-      (kind === 'del' ? bin : outBox).append(target, ' ');
-      flights.push([source, target, kind]);
+      /* a space belongs to the word before it, so it disappears along with that word */
+      if (!t.trim()) { const prev = box.lastElementChild; box.append(make('span', prev ? prev.className.replace(' safe', '') : 'w same', ' ')); if (prev && prev.classList.contains('del') || prev && prev.classList.contains('add')) changes.push(box.lastElementChild); return; }
+      const safe = kind !== 'add' && spans.some(([x, y]) => from < y && from + t.length > x);
+      const word = make('span', `w ${kind}${safe ? ' safe' : ''}`, t);
+      box.append(word);
+      if (kind !== 'same') changes.push(word);
     });
     const saved = Math.round((1 - out.length / r.text.length) * 100);
-    $('#gateStat').textContent = `${r.text.length} → ${out.length} characters (−${saved}% on this sample) · ${r.keep.length} protected spans intact`;
-    $$('[data-sample]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.sample === sample));
-    $$('[data-profile]').forEach(b => b.setAttribute('aria-pressed', b.dataset.profile === profile));
-    if (!fly || calm) return;
-    flights.forEach(([source, target, kind], n) => {
-      const b = target.getBoundingClientRect();
-      const a = source ? source.getBoundingClientRect() : { left: b.left, top: b.top - 120 };
-      target.animate(
-        [{ translate: `${a.left - b.left}px ${a.top - b.top}px`, opacity: source ? 1 : 0 },
-         { translate: '0 0', opacity: 1, rotate: kind === 'del' ? `${(n % 5 - 2) * 4}deg` : '0deg' }],
-        { duration: 900, delay: n * 45, easing: ease, fill: 'backwards' });
-    });
+    $('#gateStat').textContent = `${r.text.length} → ${out.length} characters, −${saved}% on this sample`;
+    $$('[data-sample]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.sample === sample));
+    $$('[data-profile]').forEach(x => x.setAttribute('aria-pressed', x.dataset.profile === profile));
+    if (!play || calm) { changes.forEach(w => w.classList.add('done')); return; }
+    line.animate([{ scale: '0 1' }, { scale: '1 1' }], { duration: 900 + changes.length * 140, easing: 'ease-in-out' });
+    changes.forEach((w, n) => settle.push(setTimeout(() => w.classList.add('done'), 900 + n * 140)));
   }
   $$('[data-sample]').forEach(b => b.addEventListener('click', () => { sample = +b.dataset.sample; renderGate(true); }));
   $$('[data-profile]').forEach(b => b.addEventListener('click', () => { profile = b.dataset.profile; renderGate(true); }));
   $('#fire').addEventListener('click', () => renderGate(true));
+  $('#ghost').addEventListener('click', e => {
+    const on = $('#gateText').classList.toggle('ghost');
+    e.currentTarget.setAttribute('aria-pressed', on);
+  });
   renderGate(false);
 
   /* NexusAI: the ranking order, confidence values and 0.8 threshold from LocatorHealer.ts */
