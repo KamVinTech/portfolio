@@ -86,9 +86,9 @@ h1 { font-size: clamp(3rem, min(11.5vw, 17vh), 11rem); }
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-block: 2.5rem; }
 .facts article { padding: 1.6rem; border-radius: 1.3rem; }
 .facts h3 { font-size: 1.4rem; margin-bottom: .4rem; }
-.facts p, .private { color: var(--mute); }
+.facts p { color: var(--mute); }
 .case .btn { display: inline-block; }
-.private { font: 400 .8rem var(--mono); }
+.case .btn { background: var(--c); border-color: var(--c); }
 .term { display: block; margin-top: .5rem; font: 400 .85em var(--mono); color: var(--fg); }
 .term i { color: var(--accent); font-style: normal; }
 .mark-note { display: flex; align-items: center; gap: 1rem; max-width: 24rem; margin-top: 3rem; text-align: left; font-size: .9rem; color: var(--mute); }
