@@ -98,10 +98,21 @@
         <li><b>Verify</b><span>If a check fails, send the original unchanged</span></li>
         <li><b>Record</b><span>Store counts only in a local SQLite ledger</span></li>
       </ol>
+      <div class="demo gate">
+        <h3>Try the gate</h3>
+        <div class="filters" role="group" aria-label="Sample prompt"><button type="button" data-sample="0" aria-pressed="false">Bug fix</button><button type="button" data-sample="1" aria-pressed="false">API debugging</button><button type="button" data-sample="2" aria-pressed="false">Test writing</button></div>
+        <div class="filters" role="group" aria-label="Profile"><button type="button" data-profile="strict" aria-pressed="false">strict</button><button type="button" data-profile="balanced" aria-pressed="true">balanced</button></div>
+        <div class="panes">
+          <figure><figcaption>your prompt · <mark>protected</mark></figcaption><p id="gateIn"></p></figure>
+          <figure><figcaption>what gets sent · <del>removed</del> <ins>rewritten</ins></figcaption><p id="gateOut"></p></figure>
+        </div>
+        <p class="note" id="gateStat" aria-live="polite"></p>
+        <p class="note">Recorded from the real engine. Savings vary a lot: well-written prompts barely shrink.</p>
+      </div>
       <div class="facts">
-        <article class="spot"><h3>Local proxy</h3><p>Sits between OpenAI or Anthropic clients and the API, with streaming relay and a response audit.</p></article>
-        <article class="spot"><h3>Coding agents</h3><p>A Claude Code hook, MCP server and symbol index so agents read the lines they need.</p></article>
-        <article class="spot"><h3>VS Code extension</h3><p>A TypeScript client talking to a persistent Python engine over JSON Lines.</p></article>
+        <article class="spot"><h3 class="big">0</h3><p>model or network calls inside the engine, and no required runtime dependencies.</p></article>
+        <article class="spot"><h3 class="big">≈1 ms</h3><p>mean gate overhead on RAG-sized requests (about 5 ms at p95), from the project's benchmarks.</p></article>
+        <article class="spot"><h3 class="big">3</h3><p>ways in: a local API proxy, coding-agent hooks with MCP, and a VS Code extension.</p></article>
       </div>
       <a class="btn magnetic" href="https://github.com/KamVinTech/NLP-Smarty" target="_blank" rel="noopener">View the code ↗</a>
     </section>
@@ -110,19 +121,22 @@
       <p class="tag">04 / featured work</p>
       <h2>Nexus<em>AI</em></h2>
       <p class="summary">A test automation framework on Playwright and TypeScript. When a locator breaks it looks for a replacement, scores its confidence and can update the page object. When a test fails it helps explain why.</p>
-      <figure class="console">
-        <figcaption>self-healing, illustrated</figcaption>
-        <p>click('#login-btn')</p>
-        <p class="bad">✗ element not found</p>
-        <p>› trying Playwright role and text strategies</p>
-        <p>› analysing DOM snapshot and heuristics</p>
-        <p class="good">✓ healed: getByRole('button', { name: 'Sign in' })</p>
-        <p class="good">✓ confidence above threshold, page object updated</p>
-      </figure>
+      <div class="demo heal">
+        <h3>Break the locator</h3>
+        <p class="note">Ship a UI change and watch which strategy rescues the test.</p>
+        <div class="filters" role="group" aria-label="UI change"><button type="button" data-break="testid" aria-pressed="false">Rename the id</button><button type="button" data-break="text" aria-pressed="false">Drop the test id</button><button type="button" data-break="css" aria-pressed="false">Redesign the button</button></div>
+        <div class="panes">
+          <figure class="mock"><figcaption>app under test</figcaption><i></i><i></i><span id="mockBtn">Sign in</span></figure>
+          <figure><figcaption>strategy ladder · confidence</figcaption><ol id="ladder"><li><span>Test ID</span><b>0.95</b></li><li><span>Role</span><b>0.90</b></li><li><span>Visible text</span><b>0.85</b></li><li><span>Partial CSS id</span><b>0.70</b></li></ol></figure>
+        </div>
+        <p class="note" id="healLog" aria-live="polite">Waiting for a change.</p>
+        <p class="note">A simulation of the ranking logic. The full framework also tries DOM analysis, model-generated and XPath strategies.</p>
+      </div>
       <div class="facts">
-        <article class="spot"><h3>9 MCP tools</h3><p>Run, heal, generate, inspect the DOM, analyse failures and optimise suites from an LLM agent.</p></article>
-        <article class="spot"><h3>4 model providers</h3><p>OpenAI, Claude, Gemini or a local model through Ollama.</p></article>
-        <article class="spot"><h3>Beyond clicks</h3><p>API, network, performance, accessibility and visual checks, with Docker and Jenkins support.</p></article>
+        <article class="spot"><h3 class="big">9</h3><p class="kicker">MCP tools</p><p>Run, heal, generate, inspect the DOM, analyse failures and optimise suites from an LLM agent.</p></article>
+        <article class="spot"><h3 class="big">4</h3><p class="kicker">model providers</p><p>OpenAI, Claude, Gemini or a local model through Ollama.</p></article>
+        <article class="spot"><h3 class="big">0.8</h3><p class="kicker">default confidence to rewrite a page object</p></article>
+        <article class="spot wide"><h3>Beyond clicks</h3><p>API, network, performance, accessibility and visual checks, with Docker and Jenkins support.</p></article>
       </div>
       <a class="btn magnetic" href="https://github.com/KamVinTech/NexusAI-Test-Framework" target="_blank" rel="noopener">View the code ↗</a>
     </section>
@@ -171,6 +185,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" integrity="sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" integrity="sha384-z+kih++H4MusvnV4RVSUxpzFn/GVoeNl+dnM4RUkmy8lIBvvB4E1q9sINYhS9Bcj" crossorigin="anonymous"></script>
+  <script src="showcase.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

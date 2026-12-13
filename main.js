@@ -168,7 +168,7 @@
     $$('h2').forEach(el => gsap.from(el, { y: 70, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: replay(el) }));
     gsap.from('.tile', { y: 50, opacity: 0, duration: .5, stagger: .03, clearProps: 'transform,opacity', scrollTrigger: replay('.tiles') });
     gsap.from('.flow li', { x: -30, opacity: 0, stagger: .18, scrollTrigger: replay('.flow') });
-    gsap.from('.console p', { opacity: 0, x: -12, duration: .3, stagger: .45, scrollTrigger: replay('.console') });
+    $$('.demo').forEach(el => gsap.from(el, { y: 60, opacity: 0, duration: .8, scrollTrigger: replay(el) }));
     $$('.facts').forEach(el => gsap.from(el.children, { y: 50, opacity: 0, stagger: .12, scrollTrigger: replay(el) }));
     ScrollTrigger.sort();
     ScrollTrigger.refresh();
