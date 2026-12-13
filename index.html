@@ -8,7 +8,7 @@
   <meta property="og:title" content="Sachin Sharma — Automation engineer">
   <meta property="og:description" content="Test automation frameworks and developer tools, on an infinite test run.">
   <meta property="og:url" content="https://kamvintech.github.io/portfolio/">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c8ff4d'/><path d='M8 17l5 5 11-12' fill='none' stroke='%230c0d10' stroke-width='4'/></svg>">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
@@ -19,11 +19,12 @@
   <div class="cursor" aria-hidden="true"></div>
 
   <header class="hud">
-    <a class="logo" href="#home" data-jump="home">SS<span>✓</span></a>
+    <a class="logo" href="#home" data-jump="home" aria-label="Sachin Sharma, back to start"><img src="logo.svg" alt="" width="40" height="40"><span>Sachin Sharma</span></a>
     <nav aria-label="Sections">
       <a href="#about" data-jump="about">About</a>
-      <a href="#skills" data-jump="skills">Skills</a>
-      <a href="#work" data-jump="work">Work</a>
+      <a href="#skills" data-jump="skills">Toolbox</a>
+      <a href="#contextgate" data-jump="contextgate">ContextGate</a>
+      <a href="#nexus" data-jump="nexus">NexusAI</a>
       <a href="#process" data-jump="process">Process</a>
       <a href="#contact" data-jump="contact">Contact</a>
     </nav>
@@ -45,7 +46,7 @@
         <span class="line">so your users</span>
         <span class="line"><em>never have to.</em></span>
       </h1>
-      <p class="lede">Automation engineer building <span class="swap">test frameworks</span> in Java, Python and TypeScript.</p>
+      <p class="lede">Automation engineer building <span class="term"><i>$</i> <span class="swap">self-healing Playwright locators</span></span></p>
       <p class="hint">scroll — it never ends <span>↓</span></p>
     </section>
 
@@ -54,32 +55,80 @@
       <p class="statement">I like software that proves itself. I build automation frameworks that wait intelligently, retry honestly and report clearly, and lately tools that put classical NLP to work in front of AI models. If a check can run on its own, it should.</p>
     </section>
 
-    <section class="skills" id="skills" data-stage="skills">
+    <section class="skills" id="skills" data-stage="toolbox">
       <p class="tag">02 / skills</p>
       <h2>The <em>toolbox</em></h2>
-      <div class="marquee" aria-hidden="true"><div>Java ✦ Python ✦ TypeScript ✦ Selenium ✦ TestNG ✦ Cucumber ✦ Jenkins ✦&nbsp;</div></div>
-      <div class="bento">
-        <article class="card wide"><h3>Test automation</h3><p>Frameworks designed to survive real UIs.</p><ul><li>Selenium WebDriver</li><li>TestNG</li><li>Cucumber / BDD</li><li>Page Object Model</li><li>Data-driven testing</li></ul></article>
-        <article class="card"><h3>Languages</h3><ul><li>Java</li><li>Python</li><li>TypeScript</li><li>JavaScript</li></ul></article>
-        <article class="card"><h3>Delivery</h3><ul><li>Jenkins</li><li>Git &amp; GitHub</li><li>Maven</li><li>Extent Reports</li><li>Log4j2</li></ul></article>
-        <article class="card wide"><h3>AI &amp; tooling</h3><p>Deterministic where it counts, generative where it helps.</p><ul><li>Classical NLP (BM25, TF-IDF)</li><li>VS Code extensions</li><li>FastAPI</li><li>React</li></ul></article>
+      <div class="filters" role="group" aria-label="Filter skills">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="test" aria-pressed="false">Testing</button>
+        <button type="button" data-filter="lang" aria-pressed="false">Languages</button>
+        <button type="button" data-filter="ship" aria-pressed="false">Delivery</button>
+        <button type="button" data-filter="ai" aria-pressed="false">AI tooling</button>
       </div>
-      <div class="marquee reverse" aria-hidden="true"><div>Page Objects ✦ Parallel runs ✦ Retries ✦ Reports ✦ CI/CD ✦ NLP ✦&nbsp;</div></div>
+      <p class="inspector" aria-live="polite"><i>›</i> <span>Pick a tool to see where I use it.</span></p>
+      <div class="tiles">
+        <button type="button" class="tile spot" data-cat="test" data-note="The browser engine under NexusAI, with self-healing locators layered on top." aria-pressed="false"><small>Testing</small><b aria-hidden="true">Pw</b><span>Playwright</span></button>
+        <button type="button" class="tile spot" data-cat="test" data-note="WebDriver frameworks in Java with thread-safe drivers and layered interaction fallbacks." aria-pressed="false"><small>Testing</small><b aria-hidden="true">Se</b><span>Selenium</span></button>
+        <button type="button" class="tile spot" data-cat="test" data-note="Grouping, parallel execution, listeners and retries." aria-pressed="false"><small>Testing</small><b aria-hidden="true">Ng</b><span>TestNG</span></button>
+        <button type="button" class="tile spot" data-cat="test" data-note="Behaviour-driven scenarios written in Gherkin." aria-pressed="false"><small>Testing</small><b aria-hidden="true">Cu</b><span>Cucumber</span></button>
+        <button type="button" class="tile spot" data-cat="test" data-note="Unit tests for the NexusAI framework itself." aria-pressed="false"><small>Testing</small><b aria-hidden="true">Vi</b><span>Vitest</span></button>
+        <button type="button" class="tile spot" data-cat="test" data-note="REST clients and response validation inside the same Playwright suite." aria-pressed="false"><small>Testing</small><b aria-hidden="true">Ap</b><span>API testing</span></button>
+        <button type="button" class="tile spot" data-cat="lang" data-note="NexusAI and the ContextGate VS Code extension." aria-pressed="false"><small>Languages</small><b aria-hidden="true">Ts</b><span>TypeScript</span></button>
+        <button type="button" class="tile spot" data-cat="lang" data-note="Selenium automation frameworks built around the Page Object Model." aria-pressed="false"><small>Languages</small><b aria-hidden="true">Jv</b><span>Java</span></button>
+        <button type="button" class="tile spot" data-cat="lang" data-note="The ContextGate engine, gateway, CLI and ledger." aria-pressed="false"><small>Languages</small><b aria-hidden="true">Py</b><span>Python</span></button>
+        <button type="button" class="tile spot" data-cat="lang" data-note="Browser-side scripting and tooling, including this site." aria-pressed="false"><small>Languages</small><b aria-hidden="true">Js</b><span>JavaScript</span></button>
+        <button type="button" class="tile spot" data-cat="ship" data-note="Pipelines that run suites, publish reports and archive artifacts." aria-pressed="false"><small>Delivery</small><b aria-hidden="true">Jk</b><span>Jenkins</span></button>
+        <button type="button" class="tile spot" data-cat="ship" data-note="CI workflows on every push." aria-pressed="false"><small>Delivery</small><b aria-hidden="true">Ga</b><span>GitHub Actions</span></button>
+        <button type="button" class="tile spot" data-cat="ship" data-note="Containerised, repeatable test runs." aria-pressed="false"><small>Delivery</small><b aria-hidden="true">Dk</b><span>Docker</span></button>
+        <button type="button" class="tile spot" data-cat="ship" data-note="Java builds and dependency management." aria-pressed="false"><small>Delivery</small><b aria-hidden="true">Mv</b><span>Maven</span></button>
+        <button type="button" class="tile spot" data-cat="ai" data-note="Nine NexusAI tools exposed to LLM agents, plus repo intelligence in ContextGate." aria-pressed="false"><small>AI tooling</small><b aria-hidden="true">Mc</b><span>MCP</span></button>
+        <button type="button" class="tile spot" data-cat="ai" data-note="OpenAI, Claude, Gemini and Ollama providers behind one interface." aria-pressed="false"><small>AI tooling</small><b aria-hidden="true">Ll</b><span>LLM APIs</span></button>
+        <button type="button" class="tile spot" data-cat="ai" data-note="BM25, TF-IDF, MMR and SimHash for deterministic context pruning." aria-pressed="false"><small>AI tooling</small><b aria-hidden="true">Nl</b><span>Classical NLP</span></button>
+        <button type="button" class="tile spot" data-cat="ai" data-note="The ContextGate extension and its Python sidecar." aria-pressed="false"><small>AI tooling</small><b aria-hidden="true">Vs</b><span>VS Code API</span></button>
+      </div>
     </section>
 
-    <section class="work" id="work" data-stage="work">
-      <div class="work-head"><p class="tag">03 / work</p><h2>Things I've <em>built</em></h2></div>
-      <div class="track">
-        <a class="project" style="--hue:80" href="https://github.com/KamVinTech/NLP-Smarty" target="_blank" rel="noopener"><span>Python · TypeScript</span><h3>ContextGate</h3><p>A deterministic, zero-LLM gate in front of LLM calls: safe prose compression, input checks, response audit and a local savings ledger. Ships with a VS Code extension.</p><b>View code ↗</b></a>
-        <a class="project" style="--hue:265" href="https://github.com/KamVinTech/bdd-feature-generator" target="_blank" rel="noopener"><span>Python · FastAPI · React</span><h3>BDD Feature Generator</h3><p>Turns user stories and requirement documents into Gherkin feature files and step definitions in Python, Java or JavaScript.</p><b>View code ↗</b></a>
-        <a class="project" style="--hue:190" href="https://github.com/KamVinTech/Selenium-framework" target="_blank" rel="noopener"><span>Java · Selenium</span><h3>Adaptive Selenium Framework</h3><p>Multi-strategy element interaction with fallbacks, progressive waits and element state validation.</p><b>View code ↗</b></a>
-        <a class="project" style="--hue:25" href="https://github.com/KamVinTech/Sel_Framework_Amazon_Full" target="_blank" rel="noopener"><span>Java · TestNG</span><h3>Enterprise Test Framework</h3><p>Page Object Model, thread-safe cross-browser drivers, parallel runs, CSV and Excel data, rich HTML reports.</p><b>View code ↗</b></a>
-        <a class="project" style="--hue:330" href="https://github.com/KamVinTech/selenium-ci-demo" target="_blank" rel="noopener"><span>Java · Jenkins</span><h3>Selenium in CI</h3><p>A compact demo of a Selenium and TestNG suite wired into a Jenkins pipeline.</p><b>View code ↗</b></a>
+    <section class="case" id="contextgate" data-stage="contextgate" style="--c:var(--accent)">
+      <p class="tag">03 / featured work</p>
+      <h2>Context<em>Gate</em></h2>
+      <p class="summary">A deterministic gate in front of LLM calls. It compresses prose safely, checks that required inputs are present, audits the response and records what it saved. No model runs inside the engine, so the same input always gives the same output.</p>
+      <ol class="flow" aria-label="How a request passes through ContextGate">
+        <li><b>Protect</b><span>Mark code, literals and constraints as untouchable</span></li>
+        <li><b>Compress</b><span>Trim the remaining prose by profile: strict, balanced or aggressive</span></li>
+        <li><b>Verify</b><span>If a check fails, send the original unchanged</span></li>
+        <li><b>Record</b><span>Store counts only in a local SQLite ledger</span></li>
+      </ol>
+      <div class="facts">
+        <article class="spot"><h3>Local proxy</h3><p>Sits between OpenAI or Anthropic clients and the API, with streaming relay and a response audit.</p></article>
+        <article class="spot"><h3>Coding agents</h3><p>A Claude Code hook, MCP server and symbol index so agents read the lines they need.</p></article>
+        <article class="spot"><h3>VS Code extension</h3><p>A TypeScript client talking to a persistent Python engine over JSON Lines.</p></article>
       </div>
+      <a class="btn magnetic" href="https://github.com/KamVinTech/NLP-Smarty" target="_blank" rel="noopener">View the code ↗</a>
+    </section>
+
+    <section class="case" id="nexus" data-stage="nexusai" style="--c:#8f7bff">
+      <p class="tag">04 / featured work</p>
+      <h2>Nexus<em>AI</em></h2>
+      <p class="summary">A test automation framework on Playwright and TypeScript. When a locator breaks it looks for a replacement, scores its confidence and can update the page object. When a test fails it helps explain why.</p>
+      <figure class="console">
+        <figcaption>self-healing, illustrated</figcaption>
+        <p>click('#login-btn')</p>
+        <p class="bad">✗ element not found</p>
+        <p>› trying Playwright role and text strategies</p>
+        <p>› analysing DOM snapshot and heuristics</p>
+        <p class="good">✓ healed: getByRole('button', { name: 'Sign in' })</p>
+        <p class="good">✓ confidence above threshold, page object updated</p>
+      </figure>
+      <div class="facts">
+        <article class="spot"><h3>9 MCP tools</h3><p>Run, heal, generate, inspect the DOM, analyse failures and optimise suites from an LLM agent.</p></article>
+        <article class="spot"><h3>4 model providers</h3><p>OpenAI, Claude, Gemini or a local model through Ollama.</p></article>
+        <article class="spot"><h3>Beyond clicks</h3><p>API, network, performance, accessibility and visual checks, with Docker and Jenkins support.</p></article>
+      </div>
+      <p class="private">Private repository · happy to walk through it</p>
     </section>
 
     <section class="process" id="process" data-stage="process">
-      <p class="tag">04 / process</p>
+      <p class="tag">05 / process</p>
       <h2>How a <em>check</em> ships</h2>
       <ol>
         <li style="--n:0"><b>Arrange</b><p>Understand the behaviour that matters and write it down in plain language.</p></li>
@@ -90,12 +139,14 @@
     </section>
 
     <section class="contact" id="contact" data-stage="contact">
-      <p class="tag">05 / contact</p>
+      <p class="tag">06 / contact</p>
       <h2>All checks passed.<br><em>Say hello?</em></h2>
       <div class="actions">
+        <!-- LinkedIn button goes here -->
         <a class="btn magnetic" href="https://github.com/KamVinTech" target="_blank" rel="noopener">GitHub ↗</a>
         <a class="btn ghost magnetic" href="https://github.com/KamVinTech/portfolio" target="_blank" rel="noopener">Source of this site ↗</a>
       </div>
+      <p class="mark-note"><img src="logo.svg" alt="" width="56" height="56">The mark: a test run that never stops looping, broken open by a passing check.</p>
       <p class="hint">keep scrolling to start the next run <span>↓</span></p>
     </section>
   </main>
@@ -105,8 +156,9 @@
       <p>Command menu</p>
       <button value="home">Go to start</button>
       <button value="about">Go to about</button>
-      <button value="skills">Go to skills</button>
-      <button value="work">Go to work</button>
+      <button value="skills">Go to toolbox</button>
+      <button value="contextgate">Go to ContextGate</button>
+      <button value="nexus">Go to NexusAI</button>
       <button value="process">Go to process</button>
       <button value="contact">Go to contact</button>
       <button value="theme">Switch theme</button>

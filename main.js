@@ -23,13 +23,6 @@
   }
   $('#theme').onclick = toggleTheme;
 
-  /* seamless marquees: each half must be wider than the screen */
-  $$('.marquee div').forEach(d => {
-    const half = d.textContent.repeat(3);
-    d.textContent = half;
-    d.dataset.copy = half;
-  });
-
   /* loop: a copy of the hero sits after the last section, so end === start */
   if (endless) {
     const copy = $('#home').cloneNode(true);
@@ -44,8 +37,7 @@
   function jump(id) {
     const el = document.getElementById(id);
     if (!el) return;
-    const box = el.parentElement.classList.contains('pin-spacer') ? el.parentElement : el;
-    const y = box.getBoundingClientRect().top + scrollY;
+    const y = el.getBoundingClientRect().top + scrollY;
     lenis ? lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
   }
   $$('[data-jump]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); jump(a.dataset.jump); }));
@@ -106,11 +98,27 @@
   });
 
   /* card spotlight */
-  $$('.card').forEach(card => card.addEventListener('pointermove', e => {
+  $$('.spot').forEach(card => card.addEventListener('pointermove', e => {
     const r = card.getBoundingClientRect();
     card.style.setProperty('--x', `${e.clientX - r.left}px`);
     card.style.setProperty('--y', `${e.clientY - r.top}px`);
   }));
+
+  /* toolbox: filtering dims tiles so the page height, and the loop, never shift */
+  const tiles = $$('.tile');
+  $$('[data-filter]').forEach(btn => btn.addEventListener('click', () => {
+    $$('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b === btn));
+    tiles.forEach(t => t.classList.toggle('dim', btn.dataset.filter !== 'all' && t.dataset.cat !== btn.dataset.filter));
+  }));
+  const inspect = tile => {
+    tiles.forEach(t => t.setAttribute('aria-pressed', t === tile));
+    $('.inspector span').textContent = `${tile.querySelector('span').textContent}: ${tile.dataset.note}`;
+  };
+  tiles.forEach(t => {
+    t.addEventListener('click', () => inspect(t));
+    t.addEventListener('focus', () => inspect(t));
+    if (fine) t.addEventListener('pointerenter', () => inspect(t));
+  });
 
   /* HUD */
   let run = 1, last = 0;
@@ -139,34 +147,12 @@
     ScrollTrigger.addEventListener('refresh', () => lenis.resize());
   }
 
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 900px)', () => {
-    root.classList.add('horizontal');
-    const track = $('.track');
-    const distance = () => Math.max(0, track.scrollWidth - track.parentElement.clientWidth + 2 * parseFloat(getComputedStyle($('.work')).paddingLeft));
-    const tween = gsap.to(track, {
-      x: () => -distance(),
-      ease: 'none',
-      scrollTrigger: { trigger: '.work', start: 'top top', end: () => `+=${distance()}`, pin: true, scrub: true, invalidateOnRefresh: true, refreshPriority: 1 },
-    });
-    /* keyboard users: bring a focused card into view */
-    const onFocus = e => {
-      const card = e.target.closest('.project');
-      if (!card || !card.matches(':focus-visible')) return;
-      const st = tween.scrollTrigger;
-      const y = st.start + Math.min(distance(), card.offsetLeft - track.offsetLeft);
-      lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y);
-    };
-    track.addEventListener('focusin', onFocus);
-    return () => { root.classList.remove('horizontal'); track.removeEventListener('focusin', onFocus); };
-  });
-
   const replay = trigger => ({ trigger, start: 'top 85%', toggleActions: 'play none none reverse' });
 
   /* hero intro runs once, on the real hero only, and ends identical to the copy */
   gsap.from('#home .line', { yPercent: 40, opacity: 0, rotate: 2, duration: 1.1, stagger: .12, ease: 'power4.out' });
 
-  const words = ['test frameworks', 'CI pipelines', 'NLP tooling', 'developer tools'];
+  const words = ['self-healing Playwright locators', 'MCP tool orchestration', 'deterministic LLM context gates', 'BM25 + MMR context pruning', 'thread-safe parallel test runs', 'CI/CD quality gates'];
   let i = 0;
   setInterval(() => {
     i = (i + 1) % words.length;
@@ -180,7 +166,10 @@
     const split = new SplitText('.statement', { type: 'words' });
     gsap.from(split.words, { opacity: .12, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top 80%', end: 'bottom 45%', scrub: true } });
     $$('h2').forEach(el => gsap.from(el, { y: 70, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: replay(el) }));
-    $$('.card').forEach((el, n) => gsap.from(el, { y: 60, opacity: 0, scale: .96, duration: .7, delay: (n % 2) * .1, scrollTrigger: replay(el) }));
+    gsap.from('.tile', { y: 50, opacity: 0, duration: .5, stagger: .03, clearProps: 'transform,opacity', scrollTrigger: replay('.tiles') });
+    gsap.from('.flow li', { x: -30, opacity: 0, stagger: .18, scrollTrigger: replay('.flow') });
+    gsap.from('.console p', { opacity: 0, x: -12, duration: .3, stagger: .45, scrollTrigger: replay('.console') });
+    $$('.facts').forEach(el => gsap.from(el.children, { y: 50, opacity: 0, stagger: .12, scrollTrigger: replay(el) }));
     ScrollTrigger.sort();
     ScrollTrigger.refresh();
   });
