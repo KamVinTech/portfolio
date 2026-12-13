@@ -57,7 +57,7 @@
     else if (v) jump(v);
   });
 
-  /* dot field that bends around the pointer */
+  /* dot field: the pointer behaves like a mass, pulling space toward it */
   const canvas = $('#field');
   const ctx = canvas.getContext('2d');
   const mouse = { x: -999, y: -999 };
@@ -79,7 +79,7 @@
         const push = Math.max(0, 1 - d / 160);
         const wave = Math.sin(x * .011 + y * .014 + t * .0009);
         ctx.globalAlpha = .12 + push * .7 + wave * .06;
-        ctx.fillRect(x + (dx / d) * push * 26, y + (dy / d) * push * 26 + wave * 4, 1.6 + push * 2, 1.6 + push * 2);
+        ctx.fillRect(x - (dx / d) * push * 22, y - (dy / d) * push * 22 + wave * 4, 1.6 + push * 2, 1.6 + push * 2);
       }
     }
     if (!calm) requestAnimationFrame(draw);
@@ -119,6 +119,16 @@
     t.addEventListener('focus', () => inspect(t));
     if (fine) t.addEventListener('pointerenter', () => inspect(t));
   });
+
+  /* copy buttons, and the current version from PyPI */
+  $$('[data-copy]').forEach(b => b.addEventListener('click', () => {
+    navigator.clipboard?.writeText(document.getElementById(b.dataset.copy).textContent)
+      .then(() => { b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = 'Copy'; }, 1600); });
+  }));
+  fetch('https://pypi.org/pypi/contextgate-core/json')
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => { if (d) $('#pypiVersion').textContent = `v${d.info.version}`; })
+    .catch(() => {});
 
   /* HUD */
   let run = 1, last = 0;

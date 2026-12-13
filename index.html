@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <canvas id="field" aria-hidden="true"></canvas>
@@ -40,19 +40,37 @@
 
   <main id="loop">
     <section class="hero" id="home" data-stage="setup">
-      <p class="eyebrow">Sachin Sharma · KamVin Tech · India</p>
-      <h1>
-        <span class="line">I break things</span>
-        <span class="line">so your users</span>
-        <span class="line"><em>never have to.</em></span>
-      </h1>
-      <p class="lede">Automation engineer building <span class="term"><i>$</i> <span class="swap">self-healing Playwright locators</span></span></p>
-      <p class="hint">scroll — it never ends <span>↓</span></p>
+      <div class="hero-copy">
+        <p class="eyebrow">Sachin Sharma · KamVin Tech · India · physics enthusiast</p>
+        <h1>
+          <span class="line">I break things</span>
+          <span class="line">so your users</span>
+          <span class="line"><em>never have to.</em></span>
+        </h1>
+        <p class="lede">Automation engineer building <span class="term"><i>$</i> <span class="swap">self-healing Playwright locators</span></span></p>
+        <p class="hint">scroll — it never ends <span>↓</span></p>
+      </div>
+      <figure class="lab">
+        <canvas role="img" aria-label="Three double pendulums starting almost identically and drifting apart"></canvas>
+        <figcaption>
+          <p><b>Chaos, live.</b> Three double pendulums, released 0.001 rad apart. Same laws, very different endings. That is why I test edge cases.</p>
+          <output></output>
+          <button type="button" class="drop">Drop again</button>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="about" id="about" data-stage="about">
       <p class="tag">01 / about</p>
-      <p class="statement">I like software that proves itself. I build automation frameworks that wait intelligently, retry honestly and report clearly, and lately tools that put classical NLP to work in front of AI models. If a check can run on its own, it should.</p>
+      <div class="about-grid">
+        <p class="statement">I like software that proves itself. I build automation frameworks that wait intelligently, retry honestly and report clearly, and lately tools that put classical NLP to work in front of AI models. If a check can run on its own, it should.</p>
+        <ul class="laws" aria-label="Physics ideas I test by">
+          <li class="spot"><code>F₁₂ = −F₂₁</code><p><b>Newton's third law.</b> Every change has a reaction, so every change gets a regression run.</p></li>
+          <li class="spot"><code>ΔS ≥ 0</code><p><b>Entropy.</b> A test suite decays unless you put work into it.</p></li>
+          <li class="spot"><code>👁 → Δ</code><p><b>Observer effect.</b> Add a sleep and the flaky bug hides. Wait on state, not time.</p></li>
+          <li class="spot"><code>δ₀ e^λt</code><p><b>Chaos.</b> One stray null can end up very far from where it started.</p></li>
+        </ul>
+      </div>
     </section>
 
     <section class="skills" id="skills" data-stage="toolbox">
@@ -91,7 +109,16 @@
     <section class="case" id="contextgate" data-stage="contextgate" style="--c:var(--accent)">
       <p class="tag">03 / featured work</p>
       <h2>Context<em>Gate</em></h2>
-      <p class="summary">A deterministic gate in front of LLM calls. It compresses prose safely, checks that required inputs are present, audits the response and records what it saved. No model runs inside the engine, so the same input always gives the same output.</p>
+      <div class="split">
+        <p class="summary">A deterministic gate in front of LLM calls. It compresses prose safely, checks that required inputs are present, audits the response and records what it saved. No model runs inside the engine, so the same input always gives the same output.</p>
+        <aside class="install spot">
+          <p class="kicker">Published on PyPI · <span id="pypiVersion">v0.8.0</span> · Python 3.9+</p>
+          <pre><code id="pipCmd">pip install contextgate-core</code></pre>
+          <pre><code>smarty init</code></pre>
+          <button type="button" data-copy="pipCmd">Copy</button>
+          <a href="https://pypi.org/project/contextgate-core/" target="_blank" rel="noopener">View on PyPI ↗</a>
+        </aside>
+      </div>
       <ol class="flow" aria-label="How a request passes through ContextGate">
         <li><b>Protect</b><span>Mark code, literals and constraints as untouchable</span></li>
         <li><b>Compress</b><span>Trim the remaining prose by profile: strict, balanced or aggressive</span></li>
@@ -120,7 +147,16 @@
     <section class="case" id="nexus" data-stage="nexusai" style="--c:#8f7bff">
       <p class="tag">04 / featured work</p>
       <h2>Nexus<em>AI</em></h2>
-      <p class="summary">A test automation framework on Playwright and TypeScript. When a locator breaks it looks for a replacement, scores its confidence and can update the page object. When a test fails it helps explain why.</p>
+      <div class="split">
+        <p class="summary">A test automation framework on Playwright and TypeScript. When a locator breaks it looks for a replacement, scores its confidence and can update the page object. When a test fails it helps explain why.</p>
+        <aside class="install spot">
+          <p class="kicker">Quick start · Playwright + TypeScript</p>
+          <pre><code id="nxCmd">git clone https://github.com/KamVinTech/NexusAI-Test-Framework</code></pre>
+          <pre><code>npm install && npm run install:browsers
+npm test</code></pre>
+          <button type="button" data-copy="nxCmd">Copy</button>
+        </aside>
+      </div>
       <div class="demo heal">
         <h3>Break the locator</h3>
         <p class="note">Ship a UI change and watch which strategy rescues the test.</p>
@@ -142,8 +178,11 @@
     </section>
 
     <section class="process" id="process" data-stage="process">
-      <p class="tag">05 / process</p>
+      <div class="orbit-col">
+        <p class="tag">05 / process</p>
       <h2>How a <em>check</em> ships</h2>
+        <div class="orbit" aria-hidden="true"><b>quality</b><i style="--r:1">Arrange</i><i style="--r:2">Act</i><i style="--r:3">Assert</i><i style="--r:4">Report</i></div>
+      </div>
       <ol>
         <li style="--n:0"><b>Arrange</b><p>Understand the behaviour that matters and write it down in plain language.</p></li>
         <li style="--n:1"><b>Act</b><p>Automate it with clean page objects, smart waits and data kept apart from logic.</p></li>
@@ -185,7 +224,8 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" integrity="sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" integrity="sha384-z+kih++H4MusvnV4RVSUxpzFn/GVoeNl+dnM4RUkmy8lIBvvB4E1q9sINYhS9Bcj" crossorigin="anonymous"></script>
-  <script src="showcase.js"></script>
-  <script src="main.js"></script>
+  <script src="showcase.js?v=3"></script>
+  <script src="main.js?v=3"></script>
+  <script src="physics.js?v=3"></script>
 </body>
 </html>
