@@ -5,7 +5,7 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
-  /* ContextGate: output recorded from the engine (commit 558f5e5), not computed here */
+  /* ContextGate: output recorded from the engine (commit 097da45), not computed here */
   const RECORDED = [
   {
     "label": "Bug fix",
@@ -14,8 +14,8 @@
       "`get_user()`",
       "do not use recursion"
     ],
-    "strict": "Basically fix the `get_user()` function. to keep it safe, do not use recursion. Thank you so much in advance!",
-    "balanced": "Fix the `get_user()` function. to keep it safe, do not use recursion. Thank you so much in advance!"
+    "strict": "Basically fix the `get_user()` function. To keep it safe, do not use recursion. Thank you so much in advance!",
+    "balanced": "Fix the `get_user()` function. To keep it safe, do not use recursion. Thank you so much in advance!"
   },
   {
     "label": "API debugging",
@@ -24,8 +24,8 @@
       "https://example.com/api/v2/orders",
       "do not change the database schema"
     ],
-    "strict": "Kindly check why https://example.com/api/v2/orders actually returns 500 after 2026-11-30. because clients depend on it, do not change the database schema.",
-    "balanced": "Kindly check why https://example.com/api/v2/orders returns 500 after 2026-11-30. because clients depend on it, do not change the database schema."
+    "strict": "Kindly check why https://example.com/api/v2/orders actually returns 500 after 2026-11-30. Because clients depend on it, do not change the database schema.",
+    "balanced": "Kindly check why https://example.com/api/v2/orders returns 500 after 2026-11-30. Because clients depend on it, do not change the database schema."
   },
   {
     "label": "Test writing",
